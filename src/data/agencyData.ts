@@ -1,7 +1,13 @@
+export interface ServicePriceRow {
+  item: string;
+  price: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
   title: string;
+  startingPrice: string;
   description: string;
   iconName:
     | "Globe"
@@ -11,6 +17,7 @@ export interface ServiceItem {
     | "Palette"
     | "ShieldCheck";
   features: string[];
+  priceMenu: ServicePriceRow[];
 }
 
 export interface WhyChooseItem {
@@ -85,93 +92,143 @@ export const SERVICES: ServiceItem[] = [
     id: "website-development",
     number: "01",
     title: "Website Development",
+    startingPrice: "From ₹3,999",
     description:
-      "Fast, responsive, conversion-focused websites engineered with modern technology and refined visual craft.",
+      "Websites for every stage of business, from a clean one-page site to a full e-commerce store and redesigns.",
     iconName: "Globe",
     features: [
-      "Business websites",
-      "Landing pages",
-      "Portfolio websites",
-      "Restaurant websites",
-      "E-commerce websites",
+      "One-Page & Business Websites",
+      "5-Page & 8-Page Custom Sites",
+      "E-Commerce Websites",
+      "Website Redesigns",
       "Responsive mobile-first design",
+    ],
+    priceMenu: [
+      { item: "One-Page Website", price: "₹3,999" },
+      { item: "Basic Business Website", price: "₹6,999" },
+      { item: "Professional Website (Up to 5 Pages)", price: "₹9,999" },
+      { item: "Premium Website (Up to 8 Pages)", price: "₹14,999" },
+      { item: "E-Commerce Website", price: "Starting at ₹24,999" },
+      { item: "Website Redesign", price: "Starting at ₹4,999" },
     ],
   },
   {
     id: "social-media-management",
     number: "02",
-    title: "Social Media Management",
+    title: "Social Media & Digital Marketing",
+    startingPrice: "From ₹999",
     description:
-      "Consistent, on-brand social presence that builds community trust and keeps your business top of mind.",
+      "Profile setup, curated post packages, and monthly Instagram & Facebook management for consistent brand growth.",
     iconName: "Share2",
     features: [
-      "Instagram management",
-      "Facebook management",
-      "Content calendars",
-      "Post creation",
-      "Captions and hashtags",
-      "Brand consistency",
+      "Instagram & Facebook Setup",
+      "8, 12, or 20 Post Packages",
+      "Instagram Management",
+      "Instagram + Facebook Management",
+      "Captions, hashtags & calendars",
+    ],
+    priceMenu: [
+      { item: "Instagram Profile Setup", price: "₹999" },
+      { item: "Facebook Page Setup", price: "₹999" },
+      { item: "8 Social Media Posts", price: "₹1,999" },
+      { item: "12 Social Media Posts", price: "₹2,999" },
+      { item: "20 Social Media Posts", price: "₹4,499" },
+      { item: "Instagram Management", price: "₹3,999/month" },
+      { item: "Instagram + Facebook Management", price: "₹4,999/month" },
     ],
   },
   {
     id: "reels-video-production",
     number: "03",
-    title: "Reels & Video Production",
+    title: "Reels & Video Editing",
+    startingPrice: "From ₹399",
     description:
-      "Scroll-stopping vertical reels, product showcases, and motion graphics designed for modern attention spans.",
+      "Scroll-stopping reel editing, bundled reel packages, and business promotional videos built for modern feeds.",
     iconName: "Film",
     features: [
-      "Promotional reels",
-      "Product videos",
-      "Business promotional videos",
-      "Video editing",
-      "Motion graphics",
+      "Basic & Professional Reel Editing",
+      "Promotional Reels",
+      "5 & 10 Reels Packages",
+      "Business Promotional Videos",
+      "Motion graphics & pacing",
+    ],
+    priceMenu: [
+      { item: "Basic Reel Editing", price: "₹399" },
+      { item: "Professional Reel Editing", price: "₹699" },
+      { item: "Promotional Reel", price: "₹999" },
+      { item: "5 Reels Package", price: "₹2,999" },
+      { item: "10 Reels Package", price: "₹5,499" },
+      { item: "Business Promotional Video", price: "Starting at ₹1,999" },
     ],
   },
   {
     id: "meta-advertising",
     number: "04",
     title: "Meta Advertising",
+    startingPrice: "From ₹999",
     description:
-      "Precision-targeted Facebook and Instagram ad campaigns structured for measurable reach, leads, and growth.",
+      "Ad account and campaign setup with monthly Basic, Growth, or Premium Meta ad management.",
     iconName: "Target",
     features: [
-      "Facebook advertisements",
-      "Instagram advertisements",
-      "Campaign setup",
-      "Audience targeting",
-      "Campaign optimization",
-      "Performance reporting",
+      "Ad Account & Campaign Setup",
+      "Audience targeting & optimization",
+      "Basic Ad Management",
+      "Growth Ad Management",
+      "Premium Ad Management",
+    ],
+    priceMenu: [
+      { item: "Ad Account Setup", price: "₹999" },
+      { item: "Campaign Setup", price: "₹1,499" },
+      { item: "Basic Ad Management", price: "₹2,999/month" },
+      { item: "Growth Ad Management", price: "₹4,999/month" },
+      { item: "Premium Ad Management", price: "₹7,999/month" },
     ],
   },
   {
     id: "branding-graphic-design",
     number: "05",
     title: "Branding & Graphic Design",
+    startingPrice: "From ₹399",
     description:
-      "Distinctive visual identities, logos, and campaign creatives that elevate how customers perceive your brand.",
+      "Logos, complete brand identity, business cards, posters, banners, flyers, brochures, and restaurant menus.",
     iconName: "Palette",
     features: [
-      "Logo design",
-      "Brand identity",
-      "Posters",
-      "Banners",
-      "Promotional creatives",
+      "Basic & Professional Logos",
+      "Complete Brand Identity",
+      "Business Cards, Posters & Banners",
+      "Flyer / Brochure Design",
+      "Menu Design",
+    ],
+    priceMenu: [
+      { item: "Basic Logo Design", price: "₹999" },
+      { item: "Professional Logo", price: "₹1,999" },
+      { item: "Brand Identity", price: "Starting at ₹3,999" },
+      { item: "Business Card Design", price: "₹499" },
+      { item: "Poster Design", price: "₹399" },
+      { item: "Banner Design", price: "₹499" },
+      { item: "Flyer / Brochure Design", price: "₹799" },
+      { item: "Menu Design", price: "Starting at ₹999" },
     ],
   },
   {
     id: "website-maintenance",
     number: "06",
-    title: "Website Maintenance & Support",
+    title: "Website Maintenance",
+    startingPrice: "From ₹499/month",
     description:
-      "Reliable ongoing care, updates, and performance tuning so your digital storefront stays fast and secure.",
+      "Monthly website upkeep plans covering updates, bug fixes, content changes, and performance improvements.",
     iconName: "ShieldCheck",
     features: [
-      "Website updates",
-      "Bug fixes",
-      "Content changes",
-      "Performance improvements",
+      "Basic Maintenance",
+      "Standard Maintenance",
+      "Premium Maintenance",
+      "Updates & content changes",
       "Technical assistance",
+    ],
+    priceMenu: [
+      { item: "Basic Maintenance", price: "₹499/month" },
+      { item: "Standard Maintenance", price: "₹999/month" },
+      { item: "Premium Maintenance", price: "₹1,999/month" },
     ],
   },
 ];
@@ -209,7 +266,7 @@ export const WHY_CHOOSE_ZORIQ: WhyChooseItem[] = [
     id: "transparent-pricing",
     title: "Transparent Pricing",
     description:
-      "Clear starting tiers and itemized custom quotes with zero hidden surprises or confusing jargon.",
+      "Clear upfront service price menu and monthly packages in INR (₹) with zero hidden surprises.",
     iconName: "BadgeCheck",
   },
   {
@@ -275,56 +332,58 @@ export const PRICING_TIERS: PricingTier[] = [
     id: "starter",
     name: "STARTER",
     price: "₹4,999",
-    period: "Starting at",
+    period: "per month",
     description:
-      "Ideal for businesses launching a clean, mobile-first digital presence.",
+      "Ready-made monthly foundation for businesses building consistent Instagram presence.",
     features: [
-      "Basic website or agreed starter deliverables",
-      "Responsive design",
-      "Basic SEO setup",
-      "WhatsApp integration",
-      "Basic support",
+      "8 Social Media Posts",
+      "2 Edited Reels",
+      "Captions",
+      "Content Calendar",
+      "Instagram Management",
     ],
   },
   {
     id: "growth",
     name: "GROWTH",
-    price: "₹9,999",
-    period: "Starting at / month",
+    price: "₹7,999",
+    period: "per month",
     description:
-      "Designed for brands ready to build consistent visibility and run targeted Meta campaigns.",
+      "Designed for growing brands scaling across both Instagram and Facebook with reporting.",
     popular: true,
     features: [
-      "Social media management",
-      "12 posts",
-      "4 reels",
-      "Meta Ads campaign management",
-      "Monthly performance report",
+      "12 Social Media Posts",
+      "4 Edited Reels",
+      "Instagram + Facebook Management",
+      "Content Calendar",
+      "Monthly Performance Report",
     ],
   },
   {
     id: "premium",
     name: "PREMIUM",
     price: "₹14,999",
-    period: "Starting at / month",
+    period: "per month",
     description:
-      "Complete creative, social, advertising, and website care for ambitious scaling brands.",
+      "Complete content, Meta Ads management, and website upkeep for ambitious brands.",
     features: [
-      "15 social media posts",
-      "6 reels",
-      "Meta Ads management",
-      "Social media management",
-      "Website maintenance",
-      "Monthly performance report",
+      "15 Social Media Posts",
+      "6 Edited Reels",
+      "Instagram + Facebook Management",
+      "Meta Ads Management (Up to 2 Campaigns)",
+      "Basic Website Maintenance",
     ],
   },
 ];
 
 export const PRICING_NOTES: string[] = [
-  "Prices are indicative starting prices.",
-  "Final quotes depend on specific project requirements and scope.",
-  "Domain, paid hosting, advertising spend, and additional production costs are extra unless specified.",
-  "Website development and monthly marketing are separate services.",
+  "All prices are in Indian Rupees (₹).",
+  "Meta advertising budget is separate and paid directly by the client.",
+  "Domain and hosting charges are additional unless specified.",
+  "Final pricing may vary depending on project requirements.",
+  "50% advance payment is required for website projects.",
+  "Monthly packages are payable in advance.",
+  "Two rounds of reasonable revisions are included.",
 ];
 
 export const TESTIMONIALS_PLACEHOLDER: TestimonialItem[] = [
@@ -357,11 +416,15 @@ export const TESTIMONIALS_PLACEHOLDER: TestimonialItem[] = [
 export const CONTACT_INFO = {
   email:
     (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) ||
-    "hello@zoriq-placeholder.example",
+    "zoriq556@gmail.com",
   whatsappNumber:
     (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || "",
-  phoneDisplay: "+91 00000 00000 (Placeholder)",
+  whatsappDisplay: "Coming soon",
+  phoneDisplay: "Coming soon",
   locationDisplay: "Serving Clients Across India & Dubai",
-  instagramUrl: "https://instagram.com",
+  instagramHandle: "@zoriq7",
+  instagramUrl: "https://instagram.com/zoriq7",
   facebookUrl: "https://facebook.com",
+  brochurePdfPath: "/brochure/ZORIQ-Company-Brochure.pdf",
+  priceMenuPdfPath: "/brochure/ZORIQ-Price-Menu.pdf",
 };

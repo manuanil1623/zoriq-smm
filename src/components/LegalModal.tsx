@@ -27,7 +27,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-midnight/80 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-midnight/95 backdrop-blur-xl"
           onClick={onClose}
           role="dialog"
           aria-modal="true"

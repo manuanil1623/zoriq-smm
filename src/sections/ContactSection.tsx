@@ -30,7 +30,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [service, setService] = useState(
     preselectedService || SERVICES[0].title
   );
-  const [budget, setBudget] = useState(preselectedBudget || "₹4,999 – ₹9,999");
+  const [budget, setBudget] = useState(preselectedBudget || "GROWTH (₹7,999/month)");
   const [description, setDescription] = useState("");
   const [honeypot, setHoneypot] = useState("");
 
@@ -105,9 +105,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
   };
 
-  const whatsappHref = CONTACT_INFO.whatsappNumber
-    ? `https://wa.me/${CONTACT_INFO.whatsappNumber.replace(/\D/g, "")}`
-    : "#contact";
 
   return (
     <section
@@ -162,7 +159,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
                 <div className="min-w-0">
                   <span className="block font-mono text-[11px] uppercase tracking-wider text-lightgrey/60">
-                    Email Us (Placeholder)
+                    Email Us
                   </span>
                   <span className="block text-sm font-medium text-softwhite truncate">
                     {CONTACT_INFO.email}
@@ -170,26 +167,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </a>
 
-              <a
-                href={whatsappHref}
-                target={CONTACT_INFO.whatsappNumber ? "_blank" : undefined}
-                rel={CONTACT_INFO.whatsappNumber ? "noopener noreferrer" : undefined}
-                className="flex items-center gap-4 rounded-2xl liquid-glass-dark p-4 hover:border-cyan/40 transition-colors"
-              >
+              <div className="flex items-center gap-4 rounded-2xl liquid-glass-dark p-4">
                 <div className="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
                   <MessageCircle className="w-5 h-5" />
                 </div>
-                <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-wider text-lightgrey/60">
-                    WhatsApp Direct
-                  </span>
-                  <span className="block text-sm font-medium text-softwhite">
-                    {CONTACT_INFO.whatsappNumber
-                      ? CONTACT_INFO.whatsappNumber
-                      : "Connect via WhatsApp (Placeholder)"}
+                <div className="flex-1 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-lightgrey/60">
+                      WhatsApp / Phone
+                    </span>
+                    <span className="block text-sm font-medium text-softwhite">
+                      {CONTACT_INFO.whatsappDisplay}
+                    </span>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] uppercase tracking-wider text-cyan">
+                    Coming Soon
                   </span>
                 </div>
-              </a>
+              </div>
 
               <div className="flex items-center gap-4 rounded-2xl liquid-glass-dark p-4">
                 <div className="w-11 h-11 rounded-xl bg-violet/20 border border-violet/30 flex items-center justify-center text-violet shrink-0">
@@ -212,11 +207,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="ZORIQ Instagram"
+                aria-label="ZORIQ Instagram @zoriq7"
                 className="inline-flex items-center gap-2 rounded-full liquid-glass-dark px-4 py-2 text-xs font-medium text-softwhite hover:border-cyan/40 transition-colors"
               >
                 <Instagram className="w-4 h-4 text-cyan" />
-                Instagram
+                {CONTACT_INFO.instagramHandle}
               </a>
               <a
                 href={CONTACT_INFO.facebookUrl}
@@ -392,15 +387,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     onChange={(e) => setBudget(e.target.value)}
                     className="w-full rounded-xl bg-charcoal border border-white/15 px-4 py-3 text-sm text-softwhite focus:outline-none focus:border-cyan focus:ring-1 focus:ring-cyan transition-colors"
                   >
-                    <option value="STARTER (₹4,999)">
-                      STARTER — Starting at ₹4,999
+                    <option value="Under ₹3,999 (Reels / Design / Setup)">
+                      Under ₹3,999 (Reels / Design / Setup)
                     </option>
-                    <option value="₹4,999 – ₹9,999">₹4,999 – ₹9,999</option>
-                    <option value="GROWTH (₹9,999/month)">
-                      GROWTH — Starting at ₹9,999/month
+                    <option value="STARTER (₹4,999/month)">
+                      STARTER — ₹4,999/month
+                    </option>
+                    <option value="GROWTH (₹7,999/month)">
+                      GROWTH — ₹7,999/month
                     </option>
                     <option value="PREMIUM (₹14,999/month)">
-                      PREMIUM — Starting at ₹14,999/month
+                      PREMIUM — ₹14,999/month
+                    </option>
+                    <option value="Website Development (₹3,999 – ₹24,999+)">
+                      Website Development (₹3,999 – ₹24,999+)
                     </option>
                     <option value="Custom Enterprise / International">
                       Custom / International Quote

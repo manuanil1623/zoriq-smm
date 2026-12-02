@@ -1,14 +1,23 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Check, Sparkles, ArrowUpRight, Info } from "lucide-react";
-import { PRICING_TIERS, PRICING_NOTES } from "../data/agencyData";
+import {
+  Check,
+  Sparkles,
+  ArrowUpRight,
+  Info,
+  Download,
+  BookOpen,
+} from "lucide-react";
+import { CONTACT_INFO, PRICING_NOTES, PRICING_TIERS } from "../data/agencyData";
 
 interface PricingSectionProps {
   onSelectPlan: (planName: string) => void;
+  onOpenBrochure: () => void;
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({
   onSelectPlan,
+  onOpenBrochure,
 }) => {
   return (
     <section
@@ -33,7 +42,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           className="text-center max-w-2xl mx-auto"
         >
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-electric font-bold">
-            05 // TRANSPARENT INVESTMENT
+            05 // MONTHLY GROWTH PLANS
           </span>
           <h2
             className="mt-3 font-display font-bold text-ink leading-tight"
@@ -42,8 +51,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             INVEST IN YOUR DIGITAL GROWTH.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-ink/70">
-            Clear starting packages designed for businesses ready to build,
-            brand, and scale.
+            Ready-made monthly packages, payable in advance — or explore our
+            full itemized service menu in the ZORIQ brochure.
           </p>
         </motion.div>
 
@@ -129,7 +138,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => onSelectPlan(`${tier.name} (${tier.price})`)}
+                  onClick={() => onSelectPlan(`${tier.name} (${tier.price}/month)`)}
                   className={`mt-8 w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan ${
                     isPopular
                       ? "bg-gradient-to-r from-electric to-violet text-softwhite shadow-glow-blue hover:scale-[1.02]"
@@ -144,13 +153,54 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           })}
         </div>
 
+        {/* Brochure Reader & Download Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-12 rounded-3xl bg-navy text-softwhite p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-glass"
+        >
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
+              COMPANY BROCHURE &amp; PRICE MENU
+            </span>
+            <h3 className="mt-1.5 text-xl sm:text-2xl font-display font-bold text-softwhite">
+              Read or Download the Complete ZORIQ Brochure
+            </h3>
+            <p className="mt-1 text-sm text-lightgrey/75">
+              View our full 6-page company brochure and 1-page itemized service
+              price menu in Indian Rupees (₹).
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenBrochure}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-electric to-violet px-5 py-3 text-sm font-semibold text-softwhite shadow-glow-blue hover:scale-[1.02] transition-transform"
+            >
+              <BookOpen className="w-4 h-4" />
+              Read Brochure
+            </button>
+            <a
+              href={CONTACT_INFO.brochurePdfPath}
+              download="ZORIQ-Company-Brochure.pdf"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 px-5 py-3 text-sm font-semibold text-softwhite transition-colors"
+            >
+              <Download className="w-4 h-4 text-cyan" />
+              Download PDF
+            </a>
+          </div>
+        </motion.div>
+
         {/* Pricing Notes */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-10 rounded-2xl liquid-glass-light p-5 sm:p-6 max-w-4xl mx-auto"
+          className="mt-8 rounded-2xl liquid-glass-light p-5 sm:p-6 max-w-4xl mx-auto"
         >
           <div className="flex items-start gap-3">
             <Info className="w-5 h-5 text-electric shrink-0 mt-0.5" />

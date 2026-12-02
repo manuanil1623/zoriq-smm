@@ -13,7 +13,9 @@ import { ContactSection } from "./sections/ContactSection";
 import { FooterSection } from "./sections/FooterSection";
 import { PortfolioModal } from "./components/PortfolioModal";
 import { LegalDocType, LegalModal } from "./components/LegalModal";
-import { PortfolioItem } from "./data/agencyData";
+import { ServicePriceModal } from "./components/ServicePriceModal";
+import { BrochureModal } from "./components/BrochureModal";
+import { PortfolioItem, ServiceItem } from "./data/agencyData";
 
 export function App() {
   const [selectedService, setSelectedService] = useState<string>("");
@@ -21,6 +23,9 @@ export function App() {
   const [activeProject, setActiveProject] = useState<PortfolioItem | null>(
     null
   );
+  const [activeServicePrice, setActiveServicePrice] =
+    useState<ServiceItem | null>(null);
+  const [brochureOpen, setBrochureOpen] = useState(false);
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
 
   const scrollToContactWithService = (serviceTitle: string) => {
@@ -33,18 +38,25 @@ export function App() {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-midnight text-softwhite selection:bg-electric/30 selection:text-cyan">
         <Navbar />
 
         <main>
-          <HeroSection />
-          <ServicesSection onSelectService={scrollToContactWithService} />
+          <HeroSection onOpenBrochure={() => setBrochureOpen(true)} />
+          <ServicesSection onViewPrices={setActiveServicePrice} />
           <WhyZoriqSection />
           <PortfolioSection onSelectProject={setActiveProject} />
           <ProcessSection />
-          <PricingSection onSelectPlan={scrollToContactWithPlan} />
+          <PricingSection
+            onSelectPlan={scrollToContactWithPlan}
+            onOpenBrochure={() => setBrochureOpen(true)}
+          />
           <AboutSection />
           <TestimonialsSection />
           <ContactSection
@@ -55,7 +67,21 @@ export function App() {
 
         <FooterSection
           onOpenLegal={setLegalDoc}
-          onSelectService={scrollToContactWithService}
+          onViewServicePrices={setActiveServicePrice}
+          onOpenBrochure={() => setBrochureOpen(true)}
+        />
+
+        <ServicePriceModal
+          service={activeServicePrice}
+          onClose={() => setActiveServicePrice(null)}
+          onRequestQuote={scrollToContactWithService}
+          onOpenBrochure={() => setBrochureOpen(true)}
+        />
+
+        <BrochureModal
+          open={brochureOpen}
+          onClose={() => setBrochureOpen(false)}
+          onRequestQuote={scrollToContact}
         />
 
         <PortfolioModal

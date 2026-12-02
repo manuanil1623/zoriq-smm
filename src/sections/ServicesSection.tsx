@@ -14,7 +14,7 @@ import { SERVICES, ServiceItem } from "../data/agencyData";
 import { TiltGlassCard } from "../components/TiltGlassCard";
 
 interface ServicesSectionProps {
-  onSelectService: (serviceTitle: string) => void;
+  onViewPrices: (service: ServiceItem) => void;
 }
 
 const iconMap: Record<ServiceItem["iconName"], React.FC<{ className?: string }>> = {
@@ -27,7 +27,7 @@ const iconMap: Record<ServiceItem["iconName"], React.FC<{ className?: string }>>
 };
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
-  onSelectService,
+  onViewPrices,
 }) => {
   return (
     <section
@@ -86,8 +86,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                         <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-electric/15 to-violet/15 border border-electric/20 flex items-center justify-center text-electric group-hover:scale-110 transition-transform duration-300">
                           <Icon className="w-6 h-6" />
                         </div>
-                        <span className="font-mono text-xs font-bold text-ink/35">
-                          {service.number}
+                        <span className="px-3 py-1 rounded-full bg-electric/10 text-electric font-mono text-xs font-bold">
+                          {service.startingPrice}
                         </span>
                       </div>
 
@@ -113,10 +113,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
                     <button
                       type="button"
-                      onClick={() => onSelectService(service.title)}
+                      onClick={() => onViewPrices(service)}
                       className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:text-purple transition-colors group/btn focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-lg"
                     >
-                      Learn More
+                      View Prices
                       <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                     </button>
                   </div>

@@ -1,17 +1,24 @@
 import React from "react";
-import { Instagram, Facebook, Mail, MessageCircle } from "lucide-react";
+import { Instagram, Facebook, Mail, MessageCircle, Download } from "lucide-react";
 import { ZoriqLogo } from "../components/ZoriqLogo";
-import { CONTACT_INFO, NAV_LINKS, SERVICES } from "../data/agencyData";
+import {
+  CONTACT_INFO,
+  NAV_LINKS,
+  SERVICES,
+  ServiceItem,
+} from "../data/agencyData";
 import { LegalDocType } from "../components/LegalModal";
 
 interface FooterSectionProps {
   onOpenLegal: (doc: LegalDocType) => void;
-  onSelectService: (serviceTitle: string) => void;
+  onViewServicePrices: (service: ServiceItem) => void;
+  onOpenBrochure: () => void;
 }
 
 export const FooterSection: React.FC<FooterSectionProps> = ({
   onOpenLegal,
-  onSelectService,
+  onViewServicePrices,
+  onOpenBrochure,
 }) => {
   return (
     <footer className="relative bg-midnight text-softwhite border-t border-white/10 overflow-hidden">
@@ -38,6 +45,23 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               social content, and performance advertising for ambitious
               businesses.
             </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={onOpenBrochure}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-1.5 text-xs font-medium text-softwhite transition-colors"
+              >
+                Read Brochure
+              </button>
+              <a
+                href={CONTACT_INFO.brochurePdfPath}
+                download="ZORIQ-Company-Brochure.pdf"
+                className="inline-flex items-center gap-1.5 rounded-full bg-electric/20 hover:bg-electric/30 border border-electric/40 px-3.5 py-1.5 text-xs font-medium text-cyan transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download PDF
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -69,7 +93,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 <li key={s.id}>
                   <button
                     type="button"
-                    onClick={() => onSelectService(s.title)}
+                    onClick={() => onViewServicePrices(s)}
                     className="text-left text-lightgrey/80 hover:text-cyan transition-colors"
                   >
                     {s.title}
@@ -89,14 +113,14 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 <Mail className="w-4 h-4 text-cyan shrink-0" />
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="hover:text-cyan transition-colors truncate"
+                  className="hover:text-cyan transition-colors break-all"
                 >
                   {CONTACT_INFO.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>{CONTACT_INFO.phoneDisplay}</span>
+                <span>WhatsApp: {CONTACT_INFO.whatsappDisplay}</span>
               </li>
             </ul>
 
@@ -105,19 +129,20 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="ZORIQ on Instagram"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-lightgrey hover:text-cyan hover:border-cyan/40 transition-colors"
+                aria-label="ZORIQ on Instagram @zoriq7"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs text-lightgrey hover:text-cyan hover:border-cyan/40 transition-colors"
               >
-                <Instagram className="w-4 h-4" />
+                <Instagram className="w-3.5 h-3.5" />
+                {CONTACT_INFO.instagramHandle}
               </a>
               <a
                 href={CONTACT_INFO.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="ZORIQ on Facebook"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-lightgrey hover:text-electric hover:border-electric/40 transition-colors"
+                className="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-lightgrey hover:text-electric hover:border-electric/40 transition-colors"
               >
-                <Facebook className="w-4 h-4" />
+                <Facebook className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
