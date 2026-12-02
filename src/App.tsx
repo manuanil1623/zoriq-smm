@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "./components/Navbar";
+import { PointerGlowAndBlur } from "./components/PointerGlowAndBlur";
 import { HeroSection } from "./sections/HeroSection";
 import { ServicesSection } from "./sections/ServicesSection";
 import { WhyZoriqSection } from "./sections/WhyZoriqSection";
@@ -44,10 +45,11 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-midnight text-softwhite selection:bg-electric/30 selection:text-cyan">
+      <div className="min-h-screen bg-[#050203] text-white">
+        <PointerGlowAndBlur />
         <Navbar />
 
-        <main>
+        <main className="relative z-[1]">
           <HeroSection onOpenBrochure={() => setBrochureOpen(true)} />
           <ServicesSection onViewPrices={setActiveServicePrice} />
           <WhyZoriqSection />

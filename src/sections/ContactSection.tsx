@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import {
   Send,
   Mail,
@@ -107,138 +106,101 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
 
   return (
-    <section
-      id="contact"
-      className="relative py-24 sm:py-32 bg-navy text-softwhite overflow-hidden"
-    >
-      {/* Atmospheric Lighting */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 left-1/3 w-[520px] h-[520px] rounded-full bg-electric/20 blur-[160px] pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 right-1/4 w-[480px] h-[480px] rounded-full bg-violet/20 blur-[160px] pointer-events-none"
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Info & Channels */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5"
+    <section id="contact" className="sec text-white">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left Column: Info & Channels */}
+        <div className="lg:col-span-5 bl">
+          <span className="tg">Contact</span>
+          <h2
+            className="mt-[18px] mb-4 font-medium text-white"
+            style={{ fontSize: "clamp(34px, 5.5vw, 56px)" }}
           >
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan">
-              08 // START YOUR PROJECT
-            </span>
-            <h2
-              className="mt-3 font-display font-bold text-softwhite leading-tight"
-              style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)" }}
+            Let&apos;s create something extraordinary
+          </h2>
+          <p className="text-[16px] text-[var(--mut)] leading-relaxed">
+            Have a project in mind? Tell us about your business and let&apos;s
+            build something powerful together.
+          </p>
+
+          {/* Contact Cards */}
+          <div className="mt-8 space-y-3">
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="cd !p-4 flex items-center gap-4 no-underline hover:border-white/25 transition-colors"
             >
-              LET&apos;S CREATE SOMETHING{" "}
-              <span className="bg-gradient-to-r from-cyan to-violet bg-clip-text text-transparent">
-                EXTRAORDINARY.
-              </span>
-            </h2>
-            <p className="mt-4 text-base text-lightgrey/80 leading-relaxed">
-              Have a project in mind? Tell us about your business and let&apos;s
-              build something powerful together.
-            </p>
-
-            {/* Contact Cards */}
-            <div className="mt-8 space-y-4">
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="flex items-center gap-4 rounded-2xl liquid-glass-dark p-4 hover:border-cyan/40 transition-colors"
-              >
-                <div className="w-11 h-11 rounded-xl bg-electric/20 border border-electric/30 flex items-center justify-center text-cyan shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <span className="block font-mono text-[11px] uppercase tracking-wider text-lightgrey/60">
-                    Email Us
-                  </span>
-                  <span className="block text-sm font-medium text-softwhite truncate">
-                    {CONTACT_INFO.email}
-                  </span>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-4 rounded-2xl liquid-glass-dark p-4">
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
-                  <MessageCircle className="w-5 h-5" />
-                </div>
-                <div className="flex-1 flex items-center justify-between gap-2">
-                  <div>
-                    <span className="block font-mono text-[11px] uppercase tracking-wider text-lightgrey/60">
-                      WhatsApp / Phone
-                    </span>
-                    <span className="block text-sm font-medium text-softwhite">
-                      {CONTACT_INFO.whatsappDisplay}
-                    </span>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] uppercase tracking-wider text-cyan">
-                    Coming Soon
-                  </span>
-                </div>
+              <div className="ic shrink-0">
+                <Mail className="w-4 h-4 text-white" />
               </div>
+              <div className="min-w-0">
+                <span className="block text-xs text-[var(--mut)]">Email</span>
+                <span className="block text-sm font-medium text-white truncate">
+                  {CONTACT_INFO.email}
+                </span>
+              </div>
+            </a>
 
-              <div className="flex items-center gap-4 rounded-2xl liquid-glass-dark p-4">
-                <div className="w-11 h-11 rounded-xl bg-violet/20 border border-violet/30 flex items-center justify-center text-violet shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
+            <div className="cd !p-4 flex items-center gap-4">
+              <div className="ic shrink-0">
+                <MessageCircle className="w-4 h-4 text-white" />
+              </div>
+              <div className="flex-1 flex items-center justify-between gap-2">
                 <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-wider text-lightgrey/60">
-                    Regions
+                  <span className="block text-xs text-[var(--mut)]">
+                    WhatsApp / Phone
                   </span>
-                  <span className="block text-sm font-medium text-softwhite">
-                    {CONTACT_INFO.locationDisplay}
+                  <span className="block text-sm font-medium text-white">
+                    {CONTACT_INFO.whatsappDisplay}
                   </span>
                 </div>
+                <span className="tg">Coming Soon</span>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="mt-7 flex items-center gap-3">
-              <a
-                href={CONTACT_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ZORIQ Instagram @zoriq7"
-                className="inline-flex items-center gap-2 rounded-full liquid-glass-dark px-4 py-2 text-xs font-medium text-softwhite hover:border-cyan/40 transition-colors"
-              >
-                <Instagram className="w-4 h-4 text-cyan" />
-                {CONTACT_INFO.instagramHandle}
-              </a>
-              <a
-                href={CONTACT_INFO.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ZORIQ Facebook"
-                className="inline-flex items-center gap-2 rounded-full liquid-glass-dark px-4 py-2 text-xs font-medium text-softwhite hover:border-cyan/40 transition-colors"
-              >
-                <Facebook className="w-4 h-4 text-electric" />
-                Facebook
-              </a>
+            <div className="cd !p-4 flex items-center gap-4">
+              <div className="ic shrink-0">
+                <MapPin className="w-4 h-4 text-white" />
+              </div>
+              <div>
+                <span className="block text-xs text-[var(--mut)]">Regions</span>
+                <span className="block text-sm font-medium text-white">
+                  {CONTACT_INFO.locationDisplay}
+                </span>
+              </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Column: Liquid Glass Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-7"
-          >
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="rounded-3xl liquid-glass-dark glass-sheen p-6 sm:p-9 space-y-5"
+          {/* Social Links */}
+          <div className="mt-6 flex items-center gap-3">
+            <a
+              href={CONTACT_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ZORIQ Instagram @zoriq7"
+              className="tg inline-flex items-center gap-2 no-underline hover:bg-white/15 transition-colors"
             >
+              <Instagram className="w-4 h-4" />
+              {CONTACT_INFO.instagramHandle}
+            </a>
+            <a
+              href={CONTACT_INFO.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ZORIQ Facebook"
+              className="tg inline-flex items-center gap-2 no-underline hover:bg-white/15 transition-colors"
+            >
+              <Facebook className="w-4 h-4" />
+              Facebook
+            </a>
+          </div>
+        </div>
+
+        {/* Right Column: Editorial Form Card */}
+        <div className="lg:col-span-7 bl">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="cd !p-6 sm:!p-9 space-y-5"
+          >
               {/* Honeypot field for spam protection */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="website_url">Website</label>
@@ -456,7 +418,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-electric to-violet py-4 px-7 text-sm sm:text-base font-semibold text-softwhite shadow-glow-blue transition-all duration-300 hover:scale-[1.01] hover:shadow-glow-violet disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+                className="pillb w-full justify-center cursor-pointer border-0 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === "loading" ? (
                   <>
@@ -471,7 +433,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 )}
               </button>
             </form>
-          </motion.div>
         </div>
       </div>
     </section>

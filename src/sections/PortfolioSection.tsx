@@ -127,136 +127,107 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   }, [activeCategory]);
 
   return (
-    <section
-      id="portfolio"
-      className="relative py-24 sm:py-32 bg-navy text-softwhite overflow-hidden border-t border-white/5"
-    >
-      <div
-        aria-hidden="true"
-        className="absolute top-20 left-0 w-96 h-96 rounded-full bg-electric/10 blur-[130px] pointer-events-none"
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6"
-        >
-          <div>
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan font-bold">
-              03 // OUR DIGITAL UNIVERSE
-            </span>
-            <h2
-              className="mt-3 font-display font-bold text-softwhite leading-tight"
-              style={{ fontSize: "clamp(2rem, 4.2vw, 3.25rem)" }}
-            >
-              SELECTED WORK.{" "}
-              <span className="bg-gradient-to-r from-cyan via-electric to-violet bg-clip-text text-transparent">
-                CREATIVE IMPACT.
-              </span>
-            </h2>
-          </div>
-          <p className="text-sm text-lightgrey/70 max-w-sm">
-            Concept and demo showcases illustrating ZORIQ&apos;s design,
-            development, and campaign standards across industries.
-          </p>
-        </motion.div>
-
-        {/* Functional Category Filters */}
-        <div
-          className="mt-10 flex flex-wrap items-center gap-2"
-          role="tablist"
-          aria-label="Filter portfolio projects by category"
-        >
-          {PORTFOLIO_CATEGORIES.map((category) => {
-            const isSelected = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan ${
-                  isSelected
-                    ? "bg-gradient-to-r from-electric to-violet text-softwhite shadow-glow-blue"
-                    : "bg-white/5 text-lightgrey/80 border border-white/10 hover:bg-white/10 hover:text-softwhite"
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
+    <section id="portfolio" className="sec text-white">
+      <div className="bl flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span className="tg">Projects</span>
+          <h2
+            className="mt-[18px] mb-4 font-medium text-white"
+            style={{ fontSize: "clamp(34px, 6.5vw, 62px)" }}
+          >
+            Selected work. Creative impact.
+          </h2>
         </div>
-
-        {/* Project Grid */}
-        <motion.div
-          layout
-          className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35 }}
-                className="group rounded-3xl liquid-glass-dark overflow-hidden flex flex-col justify-between hover:border-electric/40 transition-all duration-300"
-              >
-                <div>
-                  <div className="relative h-56 overflow-hidden bg-midnight">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} — ${project.label}`}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-transparent to-transparent" />
-
-                    {/* Glass Overlay Labels */}
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-midnight/75 backdrop-blur-md border border-white/20 text-softwhite">
-                        {project.category}
-                      </span>
-                      <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-electric/90 text-softwhite">
-                        {project.label}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-cyan font-bold">
-                      {project.industry}
-                    </p>
-                    <h3 className="mt-1.5 text-lg font-display font-bold text-softwhite">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-lightgrey/75 leading-relaxed line-clamp-3">
-                      {project.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-electric text-softwhite px-4 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
-                  >
-                    <Eye className="w-4 h-4" />
-                    View Project
-                  </button>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <p className="text-[16px] text-[var(--mut)] max-w-[40ch]">
+          Concept and demo showcases illustrating ZORIQ&apos;s design,
+          development, and campaign standards across industries.
+        </p>
       </div>
+
+      {/* Functional Category Filters */}
+      <div
+        className="mt-8 flex flex-wrap items-center gap-2 bl"
+        role="tablist"
+        aria-label="Filter portfolio projects by category"
+      >
+        {PORTFOLIO_CATEGORIES.map((category) => {
+          const isSelected = activeCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setActiveCategory(category)}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                isSelected
+                  ? "bg-white text-[#111]"
+                  : "bg-white/5 text-white/75 border border-[var(--ln)] hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Project Grid */}
+      <motion.div
+        layout
+        className="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[14px]"
+      >
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project) => (
+            <motion.article
+              key={project.id}
+              layout
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35 }}
+              className="group cd !p-0 overflow-hidden flex flex-col justify-between"
+            >
+              <div>
+                <div className="relative h-56 overflow-hidden bg-[#050203]">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} — ${project.label}`}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0809] via-transparent to-transparent" />
+
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="tg">{project.category}</span>
+                    <span className="tg">{project.label}</span>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <p className="text-xs text-[var(--mut)]">{project.industry}</p>
+                  <h3 className="mt-1.5 text-[20px] font-medium text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[var(--mut)] leading-relaxed line-clamp-3">
+                    {project.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(project)}
+                  className="btn2 !py-2.5 text-xs sm:text-sm cursor-pointer"
+                >
+                  <Eye className="w-4 h-4" />
+                  View Project
+                </button>
+              </div>
+            </motion.article>
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 };
