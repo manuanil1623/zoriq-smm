@@ -129,7 +129,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   return (
     <section
       id="portfolio"
-      className="relative py-24 sm:py-32 bg-icewhite text-ink overflow-hidden"
+      className="relative py-24 sm:py-32 bg-navy text-softwhite overflow-hidden border-t border-white/5"
     >
       <div
         aria-hidden="true"
@@ -146,20 +146,20 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           className="flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-electric font-bold">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan font-bold">
               03 // OUR DIGITAL UNIVERSE
             </span>
             <h2
-              className="mt-3 font-display font-bold text-ink leading-tight"
+              className="mt-3 font-display font-bold text-softwhite leading-tight"
               style={{ fontSize: "clamp(2rem, 4.2vw, 3.25rem)" }}
             >
               SELECTED WORK.{" "}
-              <span className="bg-gradient-to-r from-electric to-violet bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan via-electric to-violet bg-clip-text text-transparent">
                 CREATIVE IMPACT.
               </span>
             </h2>
           </div>
-          <p className="text-sm text-ink/65 max-w-sm">
+          <p className="text-sm text-lightgrey/70 max-w-sm">
             Concept and demo showcases illustrating ZORIQ&apos;s design,
             development, and campaign standards across industries.
           </p>
@@ -180,10 +180,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan ${
                   isSelected
-                    ? "bg-ink text-softwhite shadow-md"
-                    : "bg-white/75 text-ink/75 border border-ink/10 hover:bg-white hover:text-ink"
+                    ? "bg-gradient-to-r from-electric to-violet text-softwhite shadow-glow-blue"
+                    : "bg-white/5 text-lightgrey/80 border border-white/10 hover:bg-white/10 hover:text-softwhite"
                 }`}
               >
                 {category}
@@ -206,21 +206,21 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35 }}
-                className="group rounded-3xl liquid-glass-light overflow-hidden flex flex-col justify-between hover:shadow-xl transition-shadow duration-300"
+                className="group rounded-3xl liquid-glass-dark overflow-hidden flex flex-col justify-between hover:border-electric/40 transition-all duration-300"
               >
                 <div>
-                  <div className="relative h-56 overflow-hidden bg-navy">
+                  <div className="relative h-56 overflow-hidden bg-midnight">
                     <img
                       src={project.image}
                       alt={`${project.title} — ${project.label}`}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-transparent to-transparent" />
 
                     {/* Glass Overlay Labels */}
                     <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-midnight/70 backdrop-blur-md border border-white/20 text-softwhite">
+                      <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-midnight/75 backdrop-blur-md border border-white/20 text-softwhite">
                         {project.category}
                       </span>
                       <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-electric/90 text-softwhite">
@@ -230,13 +230,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   </div>
 
                   <div className="p-6">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-electric font-bold">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-cyan font-bold">
                       {project.industry}
                     </p>
-                    <h3 className="mt-1.5 text-lg font-display font-bold text-ink">
+                    <h3 className="mt-1.5 text-lg font-display font-bold text-softwhite">
                       {project.title}
                     </h3>
-                    <p className="mt-2 text-sm text-ink/70 leading-relaxed line-clamp-3">
+                    <p className="mt-2 text-sm text-lightgrey/75 leading-relaxed line-clamp-3">
                       {project.description}
                     </p>
                   </div>
@@ -246,7 +246,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-2 rounded-full bg-ink/5 hover:bg-ink hover:text-softwhite px-4 py-2 text-xs sm:text-sm font-semibold text-ink transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-electric text-softwhite px-4 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
                   >
                     <Eye className="w-4 h-4" />
                     View Project

@@ -32,9 +32,9 @@ export const ZoriqLogo: React.FC<ZoriqLogoProps> = ({
       >
         <defs>
           <linearGradient id="zoriqLogoGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#45D9FF" />
-            <stop offset="50%" stopColor="#3978FF" />
-            <stop offset="100%" stopColor="#8055FF" />
+            <stop offset="0%" stopColor="#FF8A3D" />
+            <stop offset="50%" stopColor="#FF3B30" />
+            <stop offset="100%" stopColor="#C81E4A" />
           </linearGradient>
         </defs>
         <rect
@@ -43,7 +43,7 @@ export const ZoriqLogo: React.FC<ZoriqLogoProps> = ({
           width="45"
           height="45"
           rx="12"
-          fill="rgba(255,255,255,0.06)"
+          fill="rgba(255,255,255,0.04)"
           stroke="url(#zoriqLogoGrad)"
           strokeOpacity="0.65"
           strokeWidth="1.5"
@@ -55,7 +55,7 @@ export const ZoriqLogo: React.FC<ZoriqLogoProps> = ({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="34.5" cy="15.5" r="2" fill="#45D9FF" />
+        <circle cx="34.5" cy="15.5" r="2" fill="#FF8A3D" />
       </svg>
       <span
         className={`font-display font-bold tracking-[0.14em] text-softwhite ${textSizes[size]}`}

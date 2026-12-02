@@ -23,11 +23,11 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="relative py-24 sm:py-32 bg-softwhite text-ink overflow-hidden"
+      className="relative py-24 sm:py-32 bg-midnight text-softwhite overflow-hidden border-t border-white/5"
     >
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[300px] rounded-full bg-electric/10 blur-[120px] pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[300px] rounded-full bg-electric/10 blur-[130px] pointer-events-none"
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
@@ -38,28 +38,28 @@ export const TestimonialsSection: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-electric font-bold">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan font-bold">
             07 // CLIENT VOICES
           </span>
           <h2
-            className="mt-3 font-display font-bold text-ink leading-tight"
+            className="mt-3 font-display font-bold text-softwhite leading-tight"
             style={{ fontSize: "clamp(2rem, 4.2vw, 3.25rem)" }}
           >
             TRUST BUILT THROUGH GREAT WORK.
           </h2>
-          <p className="mt-3 text-sm text-ink/60 font-mono">
+          <p className="mt-3 text-sm text-lightgrey/65 font-mono">
             Verified client testimonials will appear here as projects conclude.
           </p>
         </motion.div>
 
         {/* Slider Card */}
         <div className="mt-12 relative">
-          <div className="rounded-3xl liquid-glass-light glass-sheen p-8 sm:p-12 min-h-[260px] flex flex-col justify-between">
+          <div className="rounded-3xl liquid-glass-dark glass-sheen p-8 sm:p-12 min-h-[260px] flex flex-col justify-between">
             <div className="flex items-center justify-between gap-4 mb-6">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-electric/15 to-violet/15 border border-electric/20 flex items-center justify-center text-electric">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-electric/20 to-cyan/15 border border-electric/30 flex items-center justify-center text-cyan">
                 <Quote className="w-5 h-5" />
               </div>
-              <span className="px-3 py-1 rounded-full bg-ink/5 border border-ink/10 font-mono text-[11px] uppercase tracking-wider text-ink/65">
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] uppercase tracking-wider text-lightgrey/75">
                 {current.label}
               </span>
             </div>
@@ -72,16 +72,16 @@ export const TestimonialsSection: React.FC = () => {
                 exit={{ opacity: 0, x: -16 }}
                 transition={{ duration: 0.3 }}
               >
-                <p className="text-lg sm:text-xl font-medium text-ink/85 leading-relaxed">
+                <p className="text-lg sm:text-xl font-medium text-softwhite/90 leading-relaxed">
                   &ldquo;{current.quote}&rdquo;
                 </p>
 
-                <div className="mt-7 pt-5 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-display font-bold text-ink">
+                    <p className="font-display font-bold text-softwhite">
                       {current.rolePlaceholder}
                     </p>
-                    <p className="text-xs font-mono text-ink/55">
+                    <p className="text-xs font-mono text-lightgrey/60">
                       {current.industryPlaceholder}
                     </p>
                   </div>
@@ -102,7 +102,7 @@ export const TestimonialsSection: React.FC = () => {
                   className={`h-2 rounded-full transition-all duration-300 ${
                     idx === activeIndex
                       ? "w-8 bg-electric"
-                      : "w-2 bg-ink/20 hover:bg-ink/40"
+                      : "w-2 bg-white/20 hover:bg-white/40"
                   }`}
                 />
               ))}
@@ -113,7 +113,7 @@ export const TestimonialsSection: React.FC = () => {
                 type="button"
                 onClick={prev}
                 aria-label="Previous testimonial"
-                className="w-10 h-10 rounded-full liquid-glass-light border border-ink/15 flex items-center justify-center text-ink hover:bg-ink hover:text-softwhite transition-colors"
+                className="w-10 h-10 rounded-full liquid-glass-dark border border-white/15 flex items-center justify-center text-softwhite hover:bg-electric transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -121,7 +121,7 @@ export const TestimonialsSection: React.FC = () => {
                 type="button"
                 onClick={next}
                 aria-label="Next testimonial"
-                className="w-10 h-10 rounded-full liquid-glass-light border border-ink/15 flex items-center justify-center text-ink hover:bg-ink hover:text-softwhite transition-colors"
+                className="w-10 h-10 rounded-full liquid-glass-dark border border-white/15 flex items-center justify-center text-softwhite hover:bg-electric transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

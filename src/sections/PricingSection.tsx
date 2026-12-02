@@ -22,7 +22,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   return (
     <section
       id="pricing"
-      className="relative py-24 sm:py-32 bg-icewhite text-ink overflow-hidden"
+      className="relative py-24 sm:py-32 bg-navy text-softwhite overflow-hidden border-t border-white/5"
     >
       <div
         aria-hidden="true"
@@ -41,16 +41,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-electric font-bold">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan font-bold">
             05 // MONTHLY GROWTH PLANS
           </span>
           <h2
-            className="mt-3 font-display font-bold text-ink leading-tight"
+            className="mt-3 font-display font-bold text-softwhite leading-tight"
             style={{ fontSize: "clamp(2rem, 4.2vw, 3.25rem)" }}
           >
             INVEST IN YOUR DIGITAL GROWTH.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-ink/70">
+          <p className="mt-4 text-base sm:text-lg text-lightgrey/75">
             Ready-made monthly packages, payable in advance — or explore our
             full itemized service menu in the ZORIQ brochure.
           </p>
@@ -69,8 +69,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 ${
                   isPopular
-                    ? "bg-navy text-softwhite border border-electric/50 shadow-glow-blue lg:-translate-y-3"
-                    : "liquid-glass-light text-ink hover:shadow-xl"
+                    ? "bg-gradient-to-b from-charcoal to-midnight text-softwhite border border-electric/60 shadow-glow-blue lg:-translate-y-3"
+                    : "liquid-glass-dark text-softwhite hover:border-white/25"
                 }`}
               >
                 {isPopular && (
@@ -82,55 +82,29 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3
-                      className={`font-mono text-sm font-bold tracking-[0.18em] ${
-                        isPopular ? "text-cyan" : "text-electric"
-                      }`}
-                    >
+                    <h3 className="font-mono text-sm font-bold tracking-[0.18em] text-cyan">
                       {tier.name}
                     </h3>
                   </div>
 
                   <div className="mt-5">
-                    <span
-                      className={`block text-xs font-mono uppercase tracking-wider ${
-                        isPopular ? "text-lightgrey/70" : "text-ink/55"
-                      }`}
-                    >
+                    <span className="block text-xs font-mono uppercase tracking-wider text-lightgrey/65">
                       {tier.period}
                     </span>
-                    <div className="mt-1 font-display text-4xl sm:text-5xl font-bold tracking-tight">
+                    <div className="mt-1 font-display text-4xl sm:text-5xl font-bold tracking-tight text-softwhite">
                       {tier.price}
                     </div>
                   </div>
 
-                  <p
-                    className={`mt-4 text-sm leading-relaxed ${
-                      isPopular ? "text-lightgrey/80" : "text-ink/70"
-                    }`}
-                  >
+                  <p className="mt-4 text-sm leading-relaxed text-lightgrey/75">
                     {tier.description}
                   </p>
 
-                  <ul
-                    className={`mt-6 pt-6 border-t space-y-3 ${
-                      isPopular ? "border-white/10" : "border-ink/10"
-                    }`}
-                  >
+                  <ul className="mt-6 pt-6 border-t border-white/10 space-y-3">
                     {tier.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5 text-sm">
-                        <Check
-                          className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            isPopular ? "text-cyan" : "text-electric"
-                          }`}
-                        />
-                        <span
-                          className={
-                            isPopular ? "text-softwhite/90" : "text-ink/85"
-                          }
-                        >
-                          {feat}
-                        </span>
+                        <Check className="w-4 h-4 shrink-0 mt-0.5 text-cyan" />
+                        <span className="text-softwhite/90">{feat}</span>
                       </li>
                     ))}
                   </ul>
@@ -142,7 +116,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   className={`mt-8 w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan ${
                     isPopular
                       ? "bg-gradient-to-r from-electric to-violet text-softwhite shadow-glow-blue hover:scale-[1.02]"
-                      : "bg-ink text-softwhite hover:bg-electric"
+                      : "bg-white/10 text-softwhite hover:bg-electric border border-white/15"
                   }`}
                 >
                   Get a Custom Quote
@@ -200,11 +174,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-8 rounded-2xl liquid-glass-light p-5 sm:p-6 max-w-4xl mx-auto"
+          className="mt-8 rounded-2xl liquid-glass-dark p-5 sm:p-6 max-w-4xl mx-auto"
         >
           <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-electric shrink-0 mt-0.5" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-ink/75">
+            <Info className="w-5 h-5 text-cyan shrink-0 mt-0.5" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-lightgrey/75">
               {PRICING_NOTES.map((note) => (
                 <p key={note}>• {note}</p>
               ))}

@@ -4,10 +4,8 @@
 
 @layer base {
   :root {
-    --glass-bg: rgba(255, 255, 255, 0.07);
-    --glass-border: rgba(255, 255, 255, 0.18);
-    --glass-light-bg: rgba(255, 255, 255, 0.72);
-    --glass-light-border: rgba(255, 255, 255, 0.9);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.12);
   }
 
   html {
@@ -17,67 +15,67 @@
 
   body {
     font-family: "Inter", sans-serif;
-    background-color: #070910;
-    color: #F7F9FF;
+    background-color: #090506;
+    color: #FAF7F6;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: "Space Grotesk", sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 }
 
-/* ZORIQ Liquid Glass System */
+/* ZORIQ Obsidian Editorial Glass System */
 .liquid-glass-dark {
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.03) 100%
+    145deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 100%
   );
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    0 24px 60px -16px rgba(7, 9, 16, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+    0 24px 60px -16px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
 }
 
 .liquid-glass-light {
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(238, 243, 252, 0.65) 100%
+    145deg,
+    rgba(30, 14, 18, 0.85) 0%,
+    rgba(17, 8, 10, 0.92) 100%
   );
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    0 20px 50px -15px rgba(17, 24, 39, 0.08),
-    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    0 20px 50px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
 .liquid-glass-nav {
-  background: rgba(11, 16, 32, 0.52);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 7, 9, 0.55);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    0 16px 40px -12px rgba(7, 9, 16, 0.6),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    0 16px 40px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
 }
 
 .liquid-glass-nav-scrolled {
-  background: rgba(7, 9, 16, 0.82);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(9, 5, 6, 0.88);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
-    0 20px 50px -12px rgba(7, 9, 16, 0.8),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+    0 20px 50px -12px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Specular top sheen */
+/* Warm Specular Sheen */
 .glass-sheen {
   position: relative;
   overflow: hidden;
@@ -88,10 +86,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0) 40%,
-    rgba(69, 217, 255, 0.06) 100%
+    120deg,
+    rgba(255, 138, 61, 0.08) 0%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(255, 59, 48, 0.07) 100%
   );
   pointer-events: none;
 }
