@@ -28,6 +28,7 @@ col=mix(col,vec3(.93,.34,.27),smoothstep(.45,.75,f));
 col=mix(col,vec3(1.,.6,.3),smoothstep(.66,.92,f)*.9);
 col=mix(col,vec3(1.,.86,.55),smoothstep(.9,1.,f)*.5);
 col*=mix(.2,1.,smoothstep(1.,.45,uv.y));
+col=mix(vec3(.0196,.0078,.0118),col,smoothstep(0.,.22,uv.y));
 gl_FragColor=vec4(col,1.);}`;
 
 export const SilkWaveBg: React.FC<SilkWaveBgProps> = ({ className = "" }) => {

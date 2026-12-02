@@ -13,7 +13,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBrochure }) => {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] overflow-hidden text-center px-[22px] pt-[150px] pb-10 flex flex-col items-center"
+      className="relative min-h-[100svh] overflow-hidden text-center px-[22px] pt-[150px] pb-16 flex flex-col items-center"
     >
       <SilkWaveBg />
 

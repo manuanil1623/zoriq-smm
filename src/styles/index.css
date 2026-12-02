@@ -123,11 +123,12 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 2, 3, 0.9) 0%,
-    rgba(6, 2, 3, 0.35) 28%,
+    rgba(5, 2, 3, 0.88) 0%,
+    rgba(5, 2, 3, 0.28) 26%,
     transparent 45%,
-    transparent 85%,
-    rgba(5, 2, 3, 0.7) 100%
+    transparent 62%,
+    rgba(5, 2, 3, 0.55) 82%,
+    #050203 100%
   );
 }
 .sw canvas {
